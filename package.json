@@ -5,9 +5,9 @@
     "start": "govuk-prototype-kit start"
   },
   "dependencies": {
-    "@govuk-prototype-kit/common-templates": "2.0.1",
-    "@ministryofjustice/frontend": "^5.1.5",
-    "govuk-frontend": "^5.10.0",
+    "@govuk-prototype-kit/common-templates": "3.0.1",
+    "@ministryofjustice/frontend": "13.0.0",
+    "govuk-frontend": "6.6.0",
     "govuk-prototype-kit": "^14.0.5"
   },
   "devDependencies": {
