@@ -4,11 +4,21 @@
 
 {% block serviceNav %}
 <style>
+
   .govuk-service-navigation {
     background-color: #f4f8fb !important;
     border-bottom: 1px solid #8eb8dc;
   }
+
+  .ofgem-filter {
+    margin-bottom: 60px;
+  }
+
+main {
+  min-height: 49vh;
+}
 </style>
+
 {{ govukServiceNavigation({
   navigation: [
     { href: "/components", text: "Components", active: true },
@@ -21,9 +31,10 @@
 {% block content %}
 
 
-<h1 class="govuk-heading-xl govuk-!-margin-top-6 govuk-!-margin-bottom-6">Test</h1>
+<main>
+  <h1 class="govuk-heading-xl govuk-!-margin-top-6 govuk-!-margin-bottom-6">Test</h1>
 
-<form class="ofgem-filter govuk-!-margin-bottom-9" data-ofgem-filter>
+        <form class="ofgem-filter" data-ofgem-filter>
   <div class="ofgem-filter__heading">
     <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Filter</h3>
   </div>
@@ -84,6 +95,11 @@
     <button class="govuk-button govuk-!-margin-bottom-0" type="submit" data-module="govuk-button">Apply filters</button>
   </div>
 </form>
+
+
+
+</main>
+
 
 
 
