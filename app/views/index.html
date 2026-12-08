@@ -12,7 +12,7 @@
         margin: 0 auto !important;
         padding-left: 15px !important;
         padding-right: 15px !important;
-        --ofgem-container-gutter: 15px;
+        border-bottom: none !important;
     }
 
     @media (min-width: 641px) {
@@ -20,7 +20,6 @@
         .govuk-header__container {
             padding-left: 30px !important;
             padding-right: 30px !important;
-            --ofgem-container-gutter: 30px;
         }
     }
 
@@ -30,7 +29,6 @@
         .govuk-header__container {
             padding-left: 160px !important;
             padding-right: 160px !important;
-            --ofgem-container-gutter: 160px;
         }
     }
 
@@ -39,29 +37,18 @@
         .govuk-header__container {
             padding-left: 250px !important;
             padding-right: 250px !important;
-            --ofgem-container-gutter: 250px;
         }
     }
 
-    .govuk-phase-banner {
-        position: relative;
-        border-bottom: none;
-    }
-
-    .govuk-phase-banner::after {
-        content: '';
-        position: absolute;
-        right: var(--ofgem-container-gutter);
-        bottom: 0;
-        left: var(--ofgem-container-gutter);
-        border-bottom: 1px solid #b1b4b6;
-    }
-
-    /* Banner text matches a govuk-grid-column-two-thirds (including its 15px column padding) */
-    @media (min-width: 641px) {
-        .govuk-phase-banner__content {
-            width: calc((100% + 30px) * 2 / 3 - 30px);
-        }
+    /* The v6 phase banner template is itself a .govuk-width-container, nested inside
+       our wrapper, so stop the container overrides above doubling up the gutters
+       and hiding its bottom border */
+    .govuk-width-container .govuk-phase-banner.govuk-width-container {
+        max-width: none !important;
+        margin: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-bottom: 1px solid #b1b4b6 !important;
     }
 
     .govuk-main-wrapper {
@@ -236,12 +223,14 @@ navigation: [
 })
 }}
 
-{{ govukPhaseBanner({
-    tag: {
-        text: "Prototype"
-    },
-    html: 'This is a new service. Help us improve it and <a class="govuk-link" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rWJVGLw5QEiOQL5iFjQMUiFwhO11u0hCrbGTy6JyVg5UMFU5NUM2VjQ4TkNaUjM1TEpTMjhMR1Q4Vi4u" target="_blank" rel="noreferrer noopener">give your feedback (opens in new tab)</a>.'
-}) }}
+<div class="govuk-width-container">
+    {{ govukPhaseBanner({
+        tag: {
+            text: "Prototype"
+        },
+        html: 'This is a new service. Help us improve it and <a class="govuk-link" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rWJVGLw5QEiOQL5iFjQMUiFwhO11u0hCrbGTy6JyVg5UMFU5NUM2VjQ4TkNaUjM1TEpTMjhMR1Q4Vi4u" target="_blank" rel="noreferrer noopener">give your feedback (opens in new tab)</a>.'
+    }) }}
+</div>
 
 {% endblock %}
 
